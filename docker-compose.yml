@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  telegram_product_finder_bot:
+    build: .
+    container_name: telegram_product_finder_bot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - bot_data:/app/data
+
+volumes:
+  bot_data:
+    driver: local
